@@ -20,7 +20,7 @@ enableRobotsTXT = true
   unsafe = false
 [markup.highlight]
   noClasses = false
-  style = "github"
+  style = "github"  # 색상은 assets/css/syntax.css 사용
 
 [mediaTypes."text/markdown"]
   suffixes = ["md"]
