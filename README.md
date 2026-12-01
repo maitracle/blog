@@ -1,7 +1,7 @@
 # 개발 블로그
 
 [Hugo](https://gohugo.io/)로 만들고 GitHub Pages로 배포하는 블로그입니다.
-배포 주소: https://maitracle.github.io/blog/
+배포 주소: https://maitracle.github.io/
 
 ## 글 쓰기
 

@@ -1,4 +1,4 @@
-baseURL = "https://maitracle.github.io/blog/"
+baseURL = "https://maitracle.github.io/"
 languageCode = "ko-KR"
 defaultContentLanguage = "ko"
 title = "개발 블로그"
