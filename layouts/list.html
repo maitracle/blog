@@ -1,0 +1,16 @@
+{{ define "main" }}
+<h1>{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+{{- if eq .Kind "taxonomy" }}
+<ul class="tag-list">
+  {{- range .Pages.ByTitle }}
+  <li><a href="{{ .RelPermalink }}">#{{ .Title }}</a> <span class="count">({{ len .Pages }})</span></li>
+  {{- end }}
+</ul>
+{{- else }}
+<ul class="post-list">
+  {{- range .Pages.ByLastmod.Reverse }}
+  {{ partial "post-item.html" . }}
+  {{- end }}
+</ul>
+{{- end }}
+{{ end }}

@@ -1,0 +1,55 @@
+baseURL = "https://maitracle.github.io/blog/"
+languageCode = "ko-KR"
+defaultContentLanguage = "ko"
+title = "개발 블로그"
+enableGitInfo = true
+enableRobotsTXT = true
+
+[params]
+  description = "개발하며 배운 것들을 기록합니다."
+  author = "maitracle"
+
+# 수정일: git 마지막 커밋 시각 → front matter lastmod → 작성일 순으로 결정
+[frontmatter]
+  lastmod = [":git", "lastmod", "date"]
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.highlight]
+  noClasses = false
+  style = "github"
+
+[mediaTypes."text/markdown"]
+  suffixes = ["md"]
+
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.llmsfull]
+  mediaType = "text/plain"
+  baseName = "llms-full"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  rel = "alternate"
+
+[outputs]
+  home = ["HTML", "RSS", "llms", "llmsfull"]
+  section = ["HTML", "RSS"]
+  page = ["HTML", "markdown"]
+  taxonomy = ["HTML"]
+  term = ["HTML", "RSS"]
+
+[services.rss]
+  limit = -1
+
+[sitemap]
+  changeFreq = "weekly"

@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article>
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+    <div class="post-meta">
+      작성 <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
+      · 수정 <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Lastmod.Format "2006-01-02" }}</time>
+      {{- end }}
+      · {{ .ReadingTime }}분
+      {{- with .OutputFormats.Get "markdown" }} · <a href="{{ .RelPermalink }}">원문(.md)</a>{{ end }}
+    </div>
+    {{- with .Params.tags }}
+    <div class="tags">{{ range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a> {{ end }}</div>
+    {{- end }}
+  </header>
+  {{- if .Params.toc }}
+  <nav class="toc" aria-label="목차">{{ .TableOfContents }}</nav>
+  {{- end }}
+  <div class="content">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

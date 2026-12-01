@@ -1,0 +1,17 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+이 사이트는 {{ site.Params.author }}의 개발 블로그입니다. 모든 글은 HTML과 함께 원문 마크다운(`.../index.md`)으로도 제공됩니다.
+전체 본문을 한 번에 받으려면 {{ "llms-full.txt" | absURL }} 를 사용하세요.
+
+## 글 (최근 수정순)
+{{ range (where site.RegularPages "Section" "posts").ByLastmod.Reverse }}
+{{- $md := .OutputFormats.Get "markdown" }}
+- [{{ .Title }}]({{ with $md }}{{ .Permalink }}{{ else }}{{ $.Permalink }}{{ end }}): {{ .Description | default (.Summary | plainify | strings.TrimSpace | truncate 120) }} (수정 {{ .Lastmod.Format "2006-01-02" }})
+{{- end }}
+
+## 기타
+
+- [RSS 피드 (전체 본문)]({{ "index.xml" | absURL }})
+- [사이트맵]({{ "sitemap.xml" | absURL }})

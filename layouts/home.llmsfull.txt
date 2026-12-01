@@ -1,0 +1,17 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+{{ range (where site.RegularPages "Section" "posts").ByLastmod.Reverse }}
+---
+
+# {{ .Title }}
+
+- URL: {{ .Permalink }}
+- 작성: {{ .Date.Format "2006-01-02" }}
+- 수정: {{ .Lastmod.Format "2006-01-02" }}
+{{- with .Params.tags }}
+- 태그: {{ delimit . ", " }}
+{{- end }}
+
+{{ .RawContent }}
+{{ end }}
